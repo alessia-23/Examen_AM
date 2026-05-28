@@ -20,7 +20,34 @@ export class SupabaseService {
         }
       }
     );
+  }
 
+  getClient() {
+    return this.supabase;
+  }
+
+  async subirArchivo(bucket: string, carpeta: string, archivo: File) {
+    const nombreArchivo = `${carpeta}/${Date.now()}-${archivo.name}`;
+
+    const { data, error } = await this.supabase.storage
+      .from(bucket)
+      .upload(nombreArchivo, archivo);
+
+    if (error) {
+      return {
+        url: null,
+        error
+      };
+    }
+
+    const { data: publicUrlData } = this.supabase.storage
+      .from(bucket)
+      .getPublicUrl(data.path);
+
+    return {
+      url: publicUrlData.publicUrl,
+      error: null
+    };
   }
 
   login(email: string, password: string) {

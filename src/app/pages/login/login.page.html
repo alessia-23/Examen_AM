@@ -1,39 +1,102 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>Login Supabase</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="login-content">
 
-<ion-content class="ion-padding">
+  <div class="login-wrapper">
 
-  <ion-card>
-    <ion-card-content>
+    <ion-card class="login-card">
 
-      <ion-item>
-        <ion-label position="floating">Correo</ion-label>
-        <ion-input type="email" [(ngModel)]="email">
-        </ion-input>
-      </ion-item>
+      <ion-card-content>
 
-      <ion-item>
-        <ion-label position="floating">Contraseña</ion-label>
-        <ion-input type="password" [(ngModel)]="password">
-        </ion-input>
-      </ion-item>
+        <!-- LOGO -->
 
-      <ion-button expand="block" class="ion-margin-top" (click)="login()">
-        Iniciar sesión
-      </ion-button>
+        <div class="brand">
 
-      <ion-button expand="block" fill="outline" (click)="register()">
-        Registrarse
-      </ion-button>
+          <div class="logo-circle">
+            ✒️
+          </div>
 
-      <ion-text color="danger" *ngIf="mensaje">
-        <p>{{ mensaje }}</p>
-      </ion-text>
+          <h1>Poemas</h1>
 
-    </ion-card-content>
-  </ion-card>
+          <p>
+            Inicia sesión o crea una cuenta para guardar tus poemas.
+          </p>
+
+        </div>
+
+        <!-- EMAIL -->
+
+        <ion-item class="custom-input" lines="none">
+
+          <ion-label position="floating">
+            Correo electrónico
+          </ion-label>
+
+          <ion-input type="email" [(ngModel)]="email">
+          </ion-input>
+
+        </ion-item>
+
+        <!-- PASSWORD -->
+
+        <ion-item class="custom-input" lines="none">
+
+          <ion-label position="floating">
+            Contraseña
+          </ion-label>
+
+          <ion-input [type]="mostrarPassword ? 'text' : 'password'" [(ngModel)]="password" class="password-field">
+          </ion-input>
+
+          <!-- OJITO -->
+
+          <ion-button *ngIf="password" fill="clear" slot="end" class="eye-button"
+            (click)="mostrarPassword = !mostrarPassword">
+
+            <ion-icon [name]="mostrarPassword ? 'eye-off-outline' : 'eye-outline'">
+            </ion-icon>
+
+          </ion-button>
+
+        </ion-item>
+
+        <!-- INFO -->
+
+        <div class="password-help">
+
+          La contraseña debe tener mayúscula,
+          minúscula, número y símbolo.
+
+        </div>
+
+        <!-- LOGIN -->
+
+        <ion-button expand="block" class="btn-main" (click)="login()">
+
+          Iniciar sesión
+
+        </ion-button>
+
+        <!-- REGISTER -->
+
+        <ion-button expand="block" fill="outline" class="btn-outline" (click)="register()">
+
+          Crear cuenta
+
+        </ion-button>
+
+        <!-- MENSAJES -->
+
+        <ion-text [color]="esExito ? 'success' : 'danger'" *ngIf="mensaje">
+
+          <p class="message">
+            {{ mensaje }}
+          </p>
+
+        </ion-text>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
 
 </ion-content>

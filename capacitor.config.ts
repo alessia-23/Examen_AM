@@ -1,14 +1,16 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'login-supabase',
+  appId: 'com.poemas.app',
+  appName: 'Poemas',
   webDir: 'www',
-
   plugins: {
     SplashScreen: {
       launchShowDuration: 3000,
-      backgroundColor: "#ffffff",
+      launchAutoHide: true,
+      backgroundColor: '#fffaf3',
+      androidSplashResourceName: 'splash',
+      androidScaleType: 'CENTER_CROP',
       showSpinner: false
     }
   }

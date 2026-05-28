@@ -1,0 +1,170 @@
+<ion-header>
+
+  <ion-toolbar class="toolbar-form">
+
+    <ion-buttons slot="start">
+
+      <ion-back-button defaultHref="/tabs/poemas">
+
+      </ion-back-button>
+
+    </ion-buttons>
+
+    <ion-title>
+
+      {{ modoEditar ? 'Editar poema' : 'Nuevo poema' }}
+
+    </ion-title>
+
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content class="form-content">
+
+  <div class="form-wrapper">
+
+    <div class="form-card">
+
+      <!-- HEADER -->
+
+      <div class="form-hero">
+
+        <span class="badge">
+          Literatura Moderna
+        </span>
+
+        <h1>
+
+          {{ modoEditar ? 'Editar' : 'Crear' }}
+
+          <span>
+            Poema
+          </span>
+
+        </h1>
+
+        <p>
+          Guarda poemas únicos y construye
+          tu propia biblioteca poética visual.
+        </p>
+
+      </div>
+
+      <!-- TITULO -->
+
+      <ion-item class="custom-input" lines="none">
+
+        <ion-label position="floating">
+          Título
+        </ion-label>
+
+        <ion-input [(ngModel)]="poema.nombre_poema">
+
+        </ion-input>
+
+      </ion-item>
+
+      <!-- AUTOR -->
+
+      <ion-item class="custom-input" lines="none">
+
+        <ion-label position="floating">
+          Autor
+        </ion-label>
+
+        <ion-input [(ngModel)]="poema.autor">
+
+        </ion-input>
+
+      </ion-item>
+
+      <!-- CATEGORIA -->
+
+      <ion-item class="custom-input" lines="none">
+
+        <ion-label position="floating">
+          Género
+        </ion-label>
+
+        <ion-input [(ngModel)]="poema.categoria">
+
+        </ion-input>
+
+      </ion-item>
+
+      <!-- AÑO -->
+
+      <ion-item class="custom-input" lines="none">
+
+        <ion-label position="floating">
+          Año
+        </ion-label>
+
+        <ion-input type="number" [(ngModel)]="poema.anio">
+
+        </ion-input>
+
+      </ion-item>
+
+      <!-- IMAGEN -->
+
+      <div class="upload-box">
+
+        <label class="upload-label">
+
+          Imagen del poema
+
+        </label>
+
+        <input type="file" accept="image/*" (change)="seleccionarImagen($event)">
+
+      </div>
+
+      <!-- PREVIEW -->
+
+      <div class="preview-container" *ngIf="imagenPreview">
+
+        <img [src]="imagenPreview" class="preview-img">
+
+      </div>
+
+      <!-- POEMA -->
+
+      <ion-item class="custom-input textarea-input" lines="none">
+
+        <ion-label position="floating">
+          Contenido
+        </ion-label>
+
+        <ion-textarea rows="10" [(ngModel)]="poema.poema">
+
+        </ion-textarea>
+
+      </ion-item>
+
+      <!-- BOTON -->
+
+      <ion-button expand="block" class="btn-save" (click)="guardarPoema()">
+
+        {{ modoEditar ? 'Guardar cambios' : 'Crear poema' }}
+
+      </ion-button>
+
+      <!-- MENSAJE -->
+
+      <ion-text color="danger" *ngIf="mensaje">
+
+        <p class="message">
+
+          {{ mensaje }}
+
+        </p>
+
+      </ion-text>
+
+    </div>
+
+  </div>
+
+</ion-content>

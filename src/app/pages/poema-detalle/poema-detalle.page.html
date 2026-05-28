@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar class="toolbar-detalle">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/poemas"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Detalle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detalle-content">
+
+  <div class="detalle-wrapper" *ngIf="poema">
+
+    <div class="detalle-card">
+
+      <img class="detalle-img" [src]="poema.imagen_url || 'assets/img/poema-default.jpg'" alt="Imagen del poema">
+
+      <div class="detalle-body">
+
+        <span class="categoria">
+          {{ poema.categoria }}
+        </span>
+
+        <h1>{{ poema.nombre_poema }}</h1>
+
+        <h2>{{ poema.autor }}</h2>
+
+        <p class="anio">
+          Año: {{ poema.anio }}
+        </p>
+
+        <div class="poema-texto">
+          {{ poema.poema }}
+        </div>
+
+        <ion-button expand="block" class="btn-edit" (click)="editarPoema()">
+          <ion-icon name="create-outline"></ion-icon>
+          Editar poema
+        </ion-button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

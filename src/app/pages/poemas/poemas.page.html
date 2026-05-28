@@ -1,0 +1,151 @@
+<ion-header>
+  <ion-toolbar class="toolbar-poemas">
+
+    <ion-title>
+      Poemas
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="poemas-content">
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <h1>
+      Poemas &
+      <span>Versos</span>
+    </h1>
+
+    <p>
+      Explora poemas, emociones y literatura
+      en una experiencia visual única.
+    </p>
+
+    <!-- SEARCH -->
+
+    <ion-searchbar
+      class="search"
+      placeholder="Buscar por poema, autor o categoría..."
+      [(ngModel)]="busqueda"
+      (ionInput)="buscarPoema()">
+
+    </ion-searchbar>
+
+  </section>
+
+  <!-- GRID -->
+
+  <section class="poemas-grid">
+
+    <ion-card
+      class="poema-card"
+      *ngFor="let poema of poemasFiltrados">
+
+      <!-- IMAGEN -->
+
+      <img
+        class="poema-img"
+        [src]="poema.imagen_url || 'assets/img/poema-default.jpg'"
+        alt="Imagen del poema">
+
+      <ion-card-content>
+
+        <!-- CATEGORIA -->
+
+        <span class="categoria">
+          {{ poema.categoria }}
+        </span>
+
+        <!-- TITULO -->
+
+        <h2>
+          {{ poema.nombre_poema }}
+        </h2>
+
+        <!-- AUTOR -->
+
+        <h3>
+          {{ poema.autor }}
+        </h3>
+
+        <!-- AÑO -->
+
+        <p class="anio">
+          {{ poema.anio }}
+        </p>
+
+        <!-- POEMA -->
+
+        <p class="poema-texto">
+          {{ poema.poema }}
+        </p>
+
+        <!-- BOTONES -->
+
+        <div class="acciones">
+
+          <!-- EDITAR -->
+
+          <ion-button
+            class="btn-edit"
+            (click)="editarPoema(poema.id)">
+
+            <ion-icon name="create-outline"></ion-icon>
+
+            Editar
+
+          </ion-button>
+
+          <!-- VER MAS -->
+
+          <ion-button
+            class="btn-more"
+            (click)="verDetalle(poema.id)">
+
+            <ion-icon name="book-outline"></ion-icon>
+
+            Ver más
+
+          </ion-button>
+
+          <!-- ELIMINAR -->
+
+          <ion-button
+            class="btn-delete"
+            (click)="eliminarPoema(poema.id)">
+
+            <ion-icon name="trash-outline"></ion-icon>
+
+            Eliminar
+
+          </ion-button>
+
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </section>
+
+  <!-- BOTON FLOTANTE -->
+
+  <ion-fab
+    vertical="bottom"
+    horizontal="end"
+    slot="fixed">
+
+    <ion-fab-button
+      class="fab-add"
+      (click)="crearPoema()">
+
+      <ion-icon name="add-outline"></ion-icon>
+
+    </ion-fab-button>
+
+  </ion-fab>
+
+</ion-content>

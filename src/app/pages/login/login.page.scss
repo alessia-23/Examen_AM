@@ -1,0 +1,229 @@
+.login-content {
+
+    --background:
+        linear-gradient(135deg,
+            #f7efe5,
+            #ead8c0);
+
+    color: #5b3d2e;
+}
+
+.login-wrapper {
+
+    min-height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+}
+
+.login-card {
+
+    width: 100%;
+    max-width: 430px;
+
+    border-radius: 28px;
+
+    background: #fffaf3;
+
+    box-shadow:
+        0 20px 45px rgba(85, 58, 35, 0.18);
+}
+
+ion-card-content {
+
+    padding: 28px 18px;
+}
+
+/* LOGO */
+
+.brand {
+
+    text-align: center;
+
+    margin-bottom: 28px;
+}
+
+.logo-circle {
+
+    width: 78px;
+    height: 78px;
+
+    margin: 0 auto 12px;
+
+    border-radius: 50%;
+
+    background: #d8b894;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 34px;
+}
+
+.brand h1 {
+
+    margin: 0;
+
+    font-size: 32px;
+
+    color: #5b3d2e;
+
+    font-weight: 700;
+}
+
+.brand p {
+
+    color: #8a6f5a;
+
+    font-size: 15px;
+}
+
+/* INPUTS */
+
+.custom-input {
+
+    --background: #f8efe4;
+
+    --color: #5b3d2e;
+
+    --placeholder-color: #8a6f5a;
+
+    --highlight-color-focused: #8b5e3c;
+
+    --border-radius: 16px;
+
+    --padding-start: 14px;
+
+    --padding-end: 8px;
+
+    margin-bottom: 14px;
+
+    border-radius: 16px;
+}
+
+ion-label {
+
+    color: #8a6f5a !important;
+}
+
+ion-input {
+
+    --color: #5b3d2e;
+
+    --placeholder-color: #8a6f5a;
+
+    color: #5b3d2e;
+}
+
+/* OJITO */
+
+.eye-button {
+
+    --color: #5b3d2e;
+
+    --padding-start: 0;
+
+    --padding-end: 0;
+
+    margin-top: 18px;
+
+    font-size: 22px;
+}
+
+/* INFO PASSWORD */
+
+.password-help {
+
+    font-size: 13px;
+
+    color: #8a6f5a;
+
+    margin:
+        8px 4px 18px;
+}
+
+/* BOTONES */
+
+.btn-main {
+
+    --background: #8b5e3c;
+
+    --background-hover: #70482c;
+
+    --color: #ffffff;
+
+    --border-radius: 16px;
+
+    height: 48px;
+
+    font-weight: 600;
+}
+
+.btn-outline {
+
+    --border-color: #8b5e3c;
+
+    --color: #8b5e3c;
+
+    --border-radius: 16px;
+
+    height: 48px;
+
+    font-weight: 600;
+
+    margin-top: 10px;
+}
+
+/* MENSAJES */
+
+.message {
+
+    text-align: center;
+
+    margin-top: 16px;
+
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .login-wrapper {
+
+        padding: 14px;
+
+        align-items: flex-start;
+    }
+
+    .login-card {
+
+        margin-top: 20px;
+
+        border-radius: 24px;
+    }
+
+    .brand h1 {
+
+        font-size: 28px;
+    }
+
+    .logo-circle {
+
+        width: 68px;
+        height: 68px;
+
+        font-size: 30px;
+    }
+
+    .password-field::part(native)::-ms-reveal,
+    .password-field::part(native)::-ms-clear {
+        display: none;
+    }
+}

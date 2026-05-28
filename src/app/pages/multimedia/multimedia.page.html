@@ -1,0 +1,93 @@
+<ion-header>
+  <ion-toolbar class="toolbar-multimedia">
+    <ion-title>Multimedia</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="multimedia-content">
+
+  <section class="hero">
+    <h1>Video & <span>Audio</span></h1>
+    <p>Agrega un video de YouTube y un audio relacionado con el poema.</p>
+  </section>
+
+  <section class="form-section">
+    <div class="form-card">
+
+      <h2>Nuevo recurso</h2>
+
+      <ion-item class="custom-input" lines="none">
+        <ion-label position="floating">Título</ion-label>
+        <ion-input [(ngModel)]="item.titulo"></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-input" lines="none">
+        <ion-label position="floating">Descripción</ion-label>
+        <ion-textarea rows="3" [(ngModel)]="item.descripcion"></ion-textarea>
+      </ion-item>
+
+      <ion-item class="custom-input" lines="none">
+        <ion-label position="floating">Link de YouTube</ion-label>
+        <ion-input [(ngModel)]="item.video_url"></ion-input>
+      </ion-item>
+
+      <div class="upload-box">
+        <label class="upload-label">Seleccionar audio</label>
+        <input type="file" accept="audio/*" (change)="seleccionarAudio($event)">
+      </div>
+
+      <audio *ngIf="audioPreview" class="audio-preview" controls [src]="audioPreview"></audio>
+
+      <ion-button expand="block" class="btn-save" (click)="guardarMultimedia()">
+        <ion-icon name="save-outline"></ion-icon>
+        Crear multimedia
+      </ion-button>
+
+      <ion-text color="danger" *ngIf="mensaje">
+        <p class="message">{{ mensaje }}</p>
+      </ion-text>
+
+    </div>
+  </section>
+
+  <section class="multimedia-grid">
+
+    <ion-card class="media-card" *ngFor="let item of multimedia">
+
+      <div class="video-container">
+        <iframe [src]="obtenerVideoSeguro(item.video_url)" frameborder="0" allowfullscreen>
+        </iframe>
+      </div>
+
+      <ion-card-content>
+
+        <h2>{{ item.titulo }}</h2>
+
+        <p class="descripcion">
+          {{ item.descripcion }}
+        </p>
+
+        <audio *ngIf="item.audio_url" class="audio-player" controls [src]="item.audio_url">
+        </audio>
+
+        <div class="acciones">
+
+          <ion-button class="btn-edit" (click)="irEditar(item.id)">
+            <ion-icon name="create-outline"></ion-icon>
+            Editar
+          </ion-button>
+
+          <ion-button class="btn-delete" (click)="eliminar(item.id)">
+            <ion-icon name="trash-outline"></ion-icon>
+            Eliminar
+          </ion-button>
+
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </section>
+
+</ion-content>

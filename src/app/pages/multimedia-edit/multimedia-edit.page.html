@@ -1,0 +1,119 @@
+<ion-header>
+
+  <ion-toolbar class="toolbar-edit">
+
+    <ion-buttons slot="start">
+
+      <ion-back-button defaultHref="/tabs/multimedia">
+
+      </ion-back-button>
+
+    </ion-buttons>
+
+    <ion-title>
+
+      Editar multimedia
+
+    </ion-title>
+
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content class="edit-content">
+
+  <div class="edit-wrapper">
+
+    <div class="edit-card">
+
+      <h1>
+        Editar recurso multimedia
+      </h1>
+
+      <!-- TITULO -->
+
+      <ion-item class="custom-input" lines="none">
+
+        <ion-label position="floating">
+          Título
+        </ion-label>
+
+        <ion-input [(ngModel)]="item.titulo">
+
+        </ion-input>
+
+      </ion-item>
+
+      <!-- DESCRIPCION -->
+
+      <ion-item class="custom-input" lines="none">
+
+        <ion-label position="floating">
+          Descripción
+        </ion-label>
+
+        <ion-textarea rows="3" [(ngModel)]="item.descripcion">
+
+        </ion-textarea>
+
+      </ion-item>
+
+      <!-- VIDEO -->
+
+      <ion-item class="custom-input" lines="none">
+
+        <ion-label position="floating">
+          Link de YouTube
+        </ion-label>
+
+        <ion-input [(ngModel)]="item.video_url">
+
+        </ion-input>
+
+      </ion-item>
+
+      <!-- AUDIO -->
+
+      <div class="upload-box">
+
+        <label class="upload-label">
+
+          Seleccionar nuevo audio
+
+        </label>
+
+        <input type="file" accept="audio/*" (change)="seleccionarAudio($event)">
+
+      </div>
+
+      <!-- AUDIO PREVIEW -->
+
+      <audio *ngIf="audioPreview" controls class="audio-preview" [src]="audioPreview">
+
+      </audio>
+
+      <!-- BOTON -->
+
+      <ion-button expand="block" class="btn-save" (click)="guardarCambios()">
+
+        Guardar cambios
+
+      </ion-button>
+
+      <!-- ERROR -->
+
+      <ion-text color="danger" *ngIf="mensaje">
+
+        <p class="message">
+
+          {{ mensaje }}
+
+        </p>
+
+      </ion-text>
+
+    </div>
+
+  </div>
+
+</ion-content>
